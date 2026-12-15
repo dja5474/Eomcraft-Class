@@ -33,3 +33,6 @@ bin/
 build/
 run/
 *.iml
+
+### 다른 모드의 jar (README 의 빌드 항목 참고) ###
+libs/
