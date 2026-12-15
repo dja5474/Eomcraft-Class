@@ -1,0 +1,40 @@
+{
+  "name": "궁수",
+  "description": "멀리서 먼저 쏜다. 가볍고 빠르지만 맷집은 약하다.",
+  "icon": "minecraft:bow",
+  "order": 20,
+  "stats": [
+    "&a+10% 이동 속도",
+    "&c-2 최대 체력"
+  ],
+  "attributes": [
+    "minecraft:generic.movement_speed=0.10:multiply_base",
+    "minecraft:generic.max_health=-2"
+  ],
+  "main_hand": "minecraft:bow{Enchantments:[{id:\"minecraft:power\",lvl:1s}]}",
+  "off_hand": "",
+  "head": "minecraft:leather_helmet{display:{color:4153652}}",
+  "chestplate": "minecraft:leather_chestplate{display:{color:4153652}}",
+  "leggings": "",
+  "boots": "minecraft:leather_boots",
+  "slot": [],
+  "items": [
+    "minecraft:arrow=32",
+    "minecraft:bread=6"
+  ],
+  "passive": [
+    {
+      "name": "독수리 눈",
+      "description": "멀리 있는 적에게 주는 피해가 증가한다.",
+      "icon": "minecraft:spyglass"
+    }
+  ],
+  "skill": [
+    {
+      "name": "연사",
+      "description": "짧은 시간 동안 화살 3발을 연속 발사한다.",
+      "icon": "minecraft:arrow",
+      "cooldown": "20s"
+    }
+  ]
+}

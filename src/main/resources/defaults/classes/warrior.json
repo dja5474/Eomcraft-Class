@@ -1,0 +1,42 @@
+{
+  "name": "전사",
+  "description": "앞에 서서 버틴다. 튼튼하지만 조금 느리다.",
+  "icon": "minecraft:iron_sword",
+  "order": 10,
+  "stats": [
+    "&a+6 최대 체력",
+    "&a+2 방어력",
+    "&c-5% 이동 속도"
+  ],
+  "attributes": [
+    "minecraft:generic.max_health=6",
+    "minecraft:generic.armor=2",
+    "minecraft:generic.movement_speed=-0.05:multiply_base"
+  ],
+  "main_hand": "minecraft:stone_sword",
+  "off_hand": "minecraft:shield",
+  "head": "minecraft:iron_helmet",
+  "chestplate": "minecraft:leather_chestplate",
+  "leggings": "",
+  "boots": "",
+  "slot": [],
+  "items": [
+    "minecraft:bread=6",
+    "minecraft:torch=16"
+  ],
+  "passive": [
+    {
+      "name": "강철 의지",
+      "description": "체력 30% 이하일 때 받는 피해 20% 감소.",
+      "icon": "minecraft:iron_chestplate"
+    }
+  ],
+  "skill": [
+    {
+      "name": "돌진 베기",
+      "description": "앞으로 돌진하며 경로의 적을 벤다.",
+      "icon": "minecraft:iron_sword",
+      "cooldown": "12s"
+    }
+  ]
+}

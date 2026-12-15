@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.eomcraft.eomclass.eomcraft_class.main.iml" filepath="$PROJECT_DIR$/.idea/modules/com.eomcraft.eomclass.eomcraft_class.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.eomcraft.eomclass.eomcraft_class.test.iml" filepath="$PROJECT_DIR$/.idea/modules/com.eomcraft.eomclass.eomcraft_class.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/eomcraft_class.iml" filepath="$PROJECT_DIR$/eomcraft_class.iml" />
+    </modules>
+  </component>
+</project>

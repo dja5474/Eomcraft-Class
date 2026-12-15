@@ -1,0 +1,42 @@
+{
+  "name": "성기사",
+  "description": "신성한 방패로 동료를 지킨다. 무겁고 단단하다.",
+  "icon": "minecraft:shield",
+  "order": 30,
+  "stats": [],
+  "attributes": [
+    "minecraft:generic.armor=4",
+    "minecraft:generic.knockback_resistance=0.3",
+    "minecraft:generic.movement_speed=-0.10:multiply_base"
+  ],
+  "main_hand": "minecraft:golden_sword",
+  "off_hand": "minecraft:shield",
+  "head": "minecraft:golden_helmet",
+  "chestplate": "minecraft:iron_chestplate",
+  "leggings": "minecraft:golden_leggings",
+  "boots": "minecraft:iron_boots",
+  "slot": [],
+  "items": [
+    "minecraft:cooked_beef=6"
+  ],
+  "passive": [
+    {
+      "name": "심판의 일격",
+      "description": "언데드에게 큰 피해를 준다.",
+      "icon": "minecraft:golden_sword"
+    },
+    {
+      "name": "무거운 갑주",
+      "description": "물속에서 빠르게 가라앉는다.",
+      "drawback": true
+    }
+  ],
+  "skill": [
+    {
+      "name": "신성한 방패",
+      "description": "주변 아군에게 보호막을 씌운다.",
+      "icon": "minecraft:golden_apple",
+      "cooldown": "1m"
+    }
+  ]
+}
