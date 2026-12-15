@@ -45,5 +45,16 @@
   "eomcraft_class.msg.reloaded": "Reloaded %s classes.",
   "eomcraft_class.msg.problems": "[Eomcraft-Class] %s problems in class files (see log):",
   "key.categories.eomcraft_class": "Eomcraft Class",
-  "key.eomcraft_class.menu": "Open class menu"
+  "key.eomcraft_class.menu": "Open class menu",
+  "effect.eomcraft_class.stun": "Stunned",
+  "effect.eomcraft_class.root": "Rooted",
+  "effect.eomcraft_class.cracked": "Cracked",
+  "effect.eomcraft_class.souls": "Harvested Souls",
+  "effect.eomcraft_class.spell_sword": "Spell Sword",
+  "effect.eomcraft_class.one_strike": "One Strike",
+  "effect.eomcraft_class.entrenched": "Entrenched",
+  "effect.eomcraft_class.stone_shell": "Stone Shell",
+  "effect.eomcraft_class.static_charge": "Static Charge",
+  "effect.eomcraft_class.space_echo": "Space Echo",
+  "effect.eomcraft_class.spell_break": "Spell Break"
 }

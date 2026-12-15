@@ -43,6 +43,9 @@ dependencies {
 
     // 선택 의존성: 시작 장비의 "slot" (모드팩과 같은 버전의 jar)
     compileOnly files('libs/curios-5.14.1.jar')
+    // 선택 의존성: 주문 관련 패시브와 파티(아군) 판정
+    compileOnly files('libs/irons_spellbooks-1.20.1-3.16.3.jar')
+    compileOnly files('libs/ftb-teams-forge-2001.3.2.jar')
 }
 
 tasks.named('processResources', ProcessResources).configure {

@@ -45,5 +45,16 @@
   "eomcraft_class.msg.reloaded": "운명 %s개를 다시 불러왔습니다.",
   "eomcraft_class.msg.problems": "[Eomcraft-Class] 운명 파일 문제 %s개 (로그 참고):",
   "key.categories.eomcraft_class": "Eomcraft 운명",
-  "key.eomcraft_class.menu": "운명 메뉴 열기"
+  "key.eomcraft_class.menu": "운명 메뉴 열기",
+  "effect.eomcraft_class.stun": "기절",
+  "effect.eomcraft_class.root": "속박",
+  "effect.eomcraft_class.cracked": "균열",
+  "effect.eomcraft_class.souls": "영혼 수확",
+  "effect.eomcraft_class.spell_sword": "주문 검",
+  "effect.eomcraft_class.one_strike": "일도",
+  "effect.eomcraft_class.entrenched": "거점 사격",
+  "effect.eomcraft_class.stone_shell": "대지의 껍질",
+  "effect.eomcraft_class.static_charge": "정전기",
+  "effect.eomcraft_class.space_echo": "공간 잔향",
+  "effect.eomcraft_class.spell_break": "주문 파훼"
 }

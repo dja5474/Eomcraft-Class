@@ -3,7 +3,14 @@
   "minVersion": "0.8",
   "package": "com.eomcraft.eomclass.mixin",
   "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "AbstractSpellMixin",
+    "LivingEntityMixin",
+    "MagicManagerMixin"
+  ],
   "client": [
+    "CastingItemMixin",
+    "MinecraftMixin",
     "ScreenMixin"
   ],
   "injectors": {

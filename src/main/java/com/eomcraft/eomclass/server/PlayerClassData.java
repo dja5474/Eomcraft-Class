@@ -80,4 +80,13 @@ public final class PlayerClassData {
     public static void setRemoved(Player player, boolean removed) {
         tag(player).putBoolean(REMOVED, removed);
     }
+
+    /** 패시브 쿨타임처럼 재접속해도 남아야 하는 시각 (게임 시간). */
+    public static long getTime(Player player, String key) {
+        return tag(player).getLong(key);
+    }
+
+    public static void setTime(Player player, String key, long gameTime) {
+        tag(player).putLong(key, gameTime);
+    }
 }

@@ -24,6 +24,11 @@ EOMCRAFT 모드팩용 직업 선택 모드입니다. 월드에 처음 들어가�
 
 Enigmatic Legacy는 첫 접속 때 저주의 반지를 따로 줍니다. 막으려면 `config/enigmaticlegacy-common.omniconf`에서 `RingoftheSevenCursesEnabled`를 `false`로 바꾸세요.
 
+## 패시브
+
+직업 파일의 `passive`에 `id`를 적으면 작동하는 패시브가 30개 있습니다. 목록과 수치 조절법은 [직업 파일 설명](src/main/resources/defaults/classes/README.md)에 있습니다.
+주문 관련 패시브는 Iron's Spells, 아군 판정은 FTB Teams(Eomcraft-Tweaks 파티)가 있을 때 작동합니다.
+
 ## 직업 만들기
 
 `config/eomcraft_class/classes/`의 JSON 파일 하나가 직업 하나입니다. 수정한 뒤 `/eomclass reload`를 쓰면 재시작 없이 적용됩니다.
@@ -54,7 +59,11 @@ Enigmatic Legacy는 첫 접속 때 저주의 반지를 따로 줍니다. 막으�
 
 ## 빌드
 
-JDK 17이 필요합니다. Curios jar는 저장소에 없으므로, Curios Forge 1.20.1용 5.14.1을 받아 `libs/curios-5.14.1.jar`로 넣어 주세요.
+JDK 17이 필요합니다. 다른 모드의 jar는 저장소에 없으므로, 아래 파일을 받아 `libs/`에 넣어 주세요.
+
+- `curios-5.14.1.jar` (Curios Forge 1.20.1용 5.14.1)
+- `irons_spellbooks-1.20.1-3.16.3.jar`
+- `ftb-teams-forge-2001.3.2.jar`
 
 ```sh
 ./gradlew build

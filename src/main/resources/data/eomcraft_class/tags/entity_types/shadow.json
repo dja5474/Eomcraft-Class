@@ -1,0 +1,227 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:warden",
+    "minecraft:phantom",
+    {
+      "id": "deeperdarker:angler_fish",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_centipede",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_leech",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_snapper",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:shattered",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:shriek_worm",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sludge",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:stalker",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gloomoth",
+      "required": false
+    },
+    {
+      "id": "alexscaves:underzealot",
+      "required": false
+    },
+    {
+      "id": "alexscaves:watcher",
+      "required": false
+    },
+    {
+      "id": "alexscaves:corrodent",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vesper",
+      "required": false
+    },
+    {
+      "id": "alexscaves:forsaken",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:shaded_creeper",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:shadowed_zombie",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:shadowy_mage",
+      "required": false
+    },
+    {
+      "id": "roaring:roaring_knight",
+      "required": false
+    },
+    {
+      "id": "roaring:shade",
+      "required": false
+    },
+    {
+      "id": "traveloptics:nightwarden",
+      "required": false
+    },
+    {
+      "id": "traveloptics:the_nightwarden",
+      "required": false
+    },
+    {
+      "id": "darkdoppelganger:dark_doppelganger",
+      "required": false
+    },
+    {
+      "id": "armageddon_mod:nyxaris_the_veil_of_oblivion",
+      "required": false
+    },
+    {
+      "id": "quark:wraith",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:nightmare_stalker",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_vortex",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:phantom_creeper",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:gloam",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:summon_shade",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:summon_knight",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:puppet_clone",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:kaizo_knight",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:kaizo_maid",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:shada",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:shada_dragon",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:shada_cleaver_dragon",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:shada_chaos_wither",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:malaki",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:game_master",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:mae",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:mae_summoned_wither_storm",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:mae_summoned_wither_storm_segment",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:mae_bowels_head",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:mae_bowels_tentacle",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:mae_controlled_command_block",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:unstable_mage",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:relicron_mage",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:tainted_mage",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:broken_script",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:broken_script_phase_two",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:broken_script_weak_point",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:corrupted_clone",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:spamton_neo",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:spamton_neo_weak_point",
+      "required": false
+    },
+    {
+      "id": "bielgg_spells:summoned_kaizo_knight",
+      "required": false
+    }
+  ]
+}

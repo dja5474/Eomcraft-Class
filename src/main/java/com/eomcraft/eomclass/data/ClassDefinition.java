@@ -5,8 +5,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -69,7 +72,16 @@ public final class ClassDefinition {
     }
 
     public record SkillInfo(@Nullable String id, Component name, Component description, @Nullable String icon,
-                            int cooldownTicks, int stacks, boolean passive, boolean drawback) {
+                            int cooldownTicks, int stacks, boolean passive, boolean drawback,
+                            Map<String, Double> values) {
+    }
+
+    /** 이 직업이 가진, 모드 코드로 작동하는 패시브. */
+    private final Map<Passive, ActivePassive> passives = new EnumMap<>(Passive.class);
+
+    @Nullable
+    public ActivePassive passive(Passive type) {
+        return passives.get(type);
     }
 
     private static final String[] ARMOR_KEYS = {"head", "helmet", "chestplate", "leggings", "boots"};
@@ -125,6 +137,22 @@ public final class ClassDefinition {
         this.skills = new ArrayList<>();
         addSkills(o.get("passive"), true);
         addSkills(o.get("skill"), false);
+        for (SkillInfo k : skills) {
+            if (!k.passive() || k.id() == null) {
+                continue;
+            }
+            Passive type = Passive.byId(k.id());
+            if (type == null) {
+                problems.add("unknown passive id '" + k.id() + "'");
+                continue;
+            }
+            for (String key : k.values().keySet()) {
+                if (!type.defaults.containsKey(key)) {
+                    problems.add("unknown value '" + key + "' in passive '" + k.id() + "' (expected one of " + type.defaults.keySet() + ")");
+                }
+            }
+            passives.put(type, new ActivePassive(type, k));
+        }
     }
 
     /** 객체 하나 또는 객체 배열. */
@@ -319,7 +347,18 @@ public final class ClassDefinition {
     private static SkillInfo parseSkill(JsonObject o, boolean passive) {
         int stacks = o.has("stacks") ? safeInt(o.get("stacks")) : 0;
         return new SkillInfo(str(o, "id", null), TextUtil.text(o.get("name")), TextUtil.text(o.get("description")),
-                str(o, "icon", null), TextUtil.parseDuration(o.get("cooldown")), stacks, passive, bool(o, "drawback", false));
+                str(o, "icon", null), TextUtil.parseDuration(o.get("cooldown")), stacks, passive, bool(o, "drawback", false), numbers(o.get("values")));
+    }
+
+    private static Map<String, Double> numbers(@Nullable JsonElement el) {
+        Map<String, Double> out = new LinkedHashMap<>();
+        if (el instanceof JsonObject obj) {
+            for (Map.Entry<String, JsonElement> e : obj.entrySet()) {
+                // 숫자가 아니면 여기서 예외가 나고, 파일 오류로 보고된다.
+                out.put(e.getKey(), e.getValue().getAsDouble());
+            }
+        }
+        return out;
     }
 
     private static List<ItemStack> stacks(List<String> specs) {
