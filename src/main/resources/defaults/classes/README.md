@@ -24,9 +24,6 @@
   "items": ["minecraft:bread=6"],
   "passive": [
     { "name": "심연의 눈", "description": "패시브 설명", "icon": "minecraft:ender_eye" }
-  ],
-  "skill": [
-    { "name": "심연 폭발", "description": "스킬 설명", "icon": "minecraft:echo_shard", "cooldown": "12s" }
   ]
 }
 ```
@@ -45,7 +42,7 @@
 | `slot` | Curios 장신구. `슬롯이름=아이템`, 하나면 문자열, 여러 개면 배열. 슬롯이 없거나 맞지 않으면 인벤토리에 들어가고 로그에 남습니다. Iron's Spells 스펠북의 슬롯 이름은 `spellbook` 입니다. |
 | `items` | 인벤토리에 넣어 줄 아이템. |
 | `commands` | 직업을 고를 때 서버 권한으로 실행. `%player%`, `%uuid%` 가 치환됩니다. |
-| `passive`, `skill` | 패시브와 스킬. 패시브는 아래 표의 `id`를 적으면 실제로 작동하고, 스킬은 지금은 화면 표시만 됩니다. 하나면 `{...}`, 여러 개면 `[{...}, {...}]`. `name`, `description`, `icon`(아이템 id), `cooldown`(틱 또는 `90s`, `2m`, `1m30s`), `drawback`(true면 단점으로 빨갛게 표시), `id`, `values`(아래 참고). |
+| `passive` | 패시브. 아래 표의 `id`를 적으면 실제로 작동하고, `id`가 없으면 글만 보입니다. 하나면 `{...}`, 여러 개면 `[{...}, {...}]`. `name`, `description`, `icon`(아이템 id), `cooldown`(틱 또는 `90s`, `2m`, `1m30s`), `drawback`(true면 단점으로 빨갛게 표시), `id`, `values`(아래 참고). |
 | `hidden` | 메뉴에 안 보임. `/eomclass set` 으로는 줄 수 있습니다. |
 | `enabled` | `false` 면 직업을 끕니다. |
 

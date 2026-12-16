@@ -1,7 +1,7 @@
 package com.eomcraft.eomclass.data;
 
 /** 직업 파일에 적힌 패시브 하나와 그 수치. */
-public record ActivePassive(Passive type, ClassDefinition.SkillInfo info) {
+public record ActivePassive(Passive type, ClassDefinition.PassiveInfo info) {
     public double get(String key) {
         Double v = info.values().get(key);
         if (v == null) {

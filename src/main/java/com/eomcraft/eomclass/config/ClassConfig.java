@@ -4,7 +4,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * eomcraft_class-common.toml / eomcraft_class-client.toml.
- * 직업 자체(목록, 아이콘, 능력치, 시작 장비, 스킬)는 config/eomcraft_class/classes/*.json 에서 설정한다.
+ * 직업 자체(목록, 아이콘, 능력치, 시작 장비, 패시브)는 config/eomcraft_class/classes/*.json 에서 설정한다.
  */
 public final class ClassConfig {
     private ClassConfig() {
@@ -29,10 +29,6 @@ public final class ClassConfig {
     public static final ForgeConfigSpec.BooleanValue REDUCE_MOTION;
     public static final ForgeConfigSpec.DoubleValue SOUND_VOLUME;
     public static final ForgeConfigSpec.BooleanValue PLAYER_PREVIEW;
-    public static final ForgeConfigSpec.BooleanValue SKILL_HUD_ENABLED;
-    public static final ForgeConfigSpec.BooleanValue SKILL_HUD_ALWAYS_VISIBLE;
-    public static final ForgeConfigSpec.IntValue SKILL_HUD_X;
-    public static final ForgeConfigSpec.IntValue SKILL_HUD_Y;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -73,17 +69,6 @@ public final class ClassConfig {
                 .defineInRange("soundVolume", 1.0, 0.0, 2.0);
         PLAYER_PREVIEW = c.comment("Show your character wearing the class's starting gear in the class menu.")
                 .define("playerPreview", true);
-        c.pop();
-
-        c.comment("The skill slots on the left side of the screen. Skills themselves are not implemented yet; this only draws them.")
-                .push("skill_hud");
-        SKILL_HUD_ENABLED = c.define("enabled", true);
-        SKILL_HUD_ALWAYS_VISIBLE = c.comment("Keep the slots visible outside of combat. When false they show for 10 seconds after you hit or get hit.")
-                .define("alwaysVisible", true);
-        SKILL_HUD_X = c.comment("Distance from the left edge of the screen.")
-                .defineInRange("x", 8, 0, 4000);
-        SKILL_HUD_Y = c.comment("Offset from the vertical centre of the screen.")
-                .defineInRange("y", 40, -2000, 2000);
         c.pop();
 
         CLIENT_SPEC = c.build();

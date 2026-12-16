@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="Eomcraft-Class"
 authors="${mod_authors}"
-description='''EOMCRAFT 직업 선택: 첫 접속 시 직업 선택 화면, JSON으로 직업·아이콘·능력치·시작 장비·스킬 설정.'''
+description='''EOMCRAFT 직업 선택: 첫 접속 시 직업 선택 화면, JSON으로 직업·아이콘·능력치·시작 장비·패시브 설정.'''
 
 [[dependencies.${mod_id}]]
     modId="forge"

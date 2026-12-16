@@ -35,9 +35,9 @@ public final class CoffeeUI {
     public static final int GOOD = 0xFF8FD16A;
     public static final int BAD = 0xFFEF7D68;
     public static final int STATS_TITLE = 0xFFD39B5C;
-    public static final int SKILL_TITLE = 0xFFC4A0F0;
-    public static final int SKILL_NAME = 0xFFE2CCFF;
-    public static final int SKILL_DESC = 0xFFCDB898;
+    public static final int PASSIVE_TITLE = 0xFFC4A0F0;
+    public static final int PASSIVE_NAME = 0xFFE2CCFF;
+    public static final int PASSIVE_DESC = 0xFFCDB898;
     public static final int GOLD = 0xFFFFD27A;
     public static final int DARK_TEXT = 0xFF2A0614;
 

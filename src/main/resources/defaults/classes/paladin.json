@@ -30,13 +30,5 @@
       "description": "물속에서 빠르게 가라앉는다.",
       "drawback": true
     }
-  ],
-  "skill": [
-    {
-      "name": "신성한 방패",
-      "description": "주변 아군에게 보호막을 씌운다.",
-      "icon": "minecraft:golden_apple",
-      "cooldown": "1m"
-    }
   ]
 }

@@ -32,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * 직업 선택 화면. 목업 "직업 선택 UI" 를 Dark Coffee 색으로 옮겼다.
  * 위: 제목 + "1 / N", 가운데: 카드 캐러셀 (가운데 카드에 시작 장비를 입은 내 캐릭터),
- * 아래: 능력치 변화 / 스킬 칸, 선택 버튼.
+ * 아래: 능력치 변화 / 패시브 칸, 선택 버튼.
  * 선택하면 반지 선택 화면으로 넘어가고, 확인은 거기서 한 번에 한다. 반지를 고를 필요가 없을 때만 여기서 확인 창을 띄운다.
  */
 public class ClassSelectScreen extends Screen {
@@ -58,9 +58,9 @@ public class ClassSelectScreen extends Screen {
     private long confirmedAt = -1;
 
     private double statsScroll;
-    private double skillsScroll;
+    private double passivesScroll;
     private int statsContentH;
-    private int skillsContentH;
+    private int passivesContentH;
 
     // 배치 (init 에서 계산)
     private int ts;
@@ -74,7 +74,7 @@ public class ClassSelectScreen extends Screen {
     private int panelH;
     private int panelW;
     private int statsX;
-    private int skillsX;
+    private int passivesX;
     private int btnY;
     private int btnH;
 
@@ -161,7 +161,7 @@ public class ClassSelectScreen extends Screen {
         int gap = 10;
         panelW = Math.min(240, (width - 24 - gap) / 2);
         statsX = width / 2 - gap / 2 - panelW;
-        skillsX = width / 2 + gap / 2;
+        passivesX = width / 2 + gap / 2;
     }
 
     public void onClassesChanged() {
@@ -236,7 +236,7 @@ public class ClassSelectScreen extends Screen {
         slideDir = delta > 0 ? 1 : -1;
         changedAt = Util.getMillis();
         statsScroll = 0;
-        skillsScroll = 0;
+        passivesScroll = 0;
         if (reduceMotion()) {
             visual = target;
         }
@@ -631,26 +631,26 @@ public class ClassSelectScreen extends Screen {
         g.disableScissor();
         scrollbar(g, x + panelW - 5, top, viewH, statsContentH, statsScroll);
 
-        // 스킬
-        x = skillsX + off;
+        // 패시브
+        x = passivesX + off;
         panel(g, x, panelY, panelW, panelH);
-        g.drawString(font, Component.translatable("eomcraft_class.screen.skills"), x + 7, panelY + 6, SKILL_TITLE, true);
+        g.drawString(font, Component.translatable("eomcraft_class.screen.passives"), x + 7, panelY + 6, PASSIVE_TITLE, true);
         g.enableScissor(x + 3, top, x + panelW - 3, top + viewH);
-        y = top - (int) skillsScroll;
-        if (def.skills.isEmpty()) {
-            g.drawString(font, Component.translatable("eomcraft_class.screen.no_skills"), x + 7, y, MUTED, false);
+        y = top - (int) passivesScroll;
+        if (def.passiveInfos.isEmpty()) {
+            g.drawString(font, Component.translatable("eomcraft_class.screen.no_passives"), x + 7, y, MUTED, false);
             y += 10;
         }
-        for (ClassDefinition.SkillInfo k : def.skills) {
-            y = renderSkill(g, k, x + 7, y, panelW - 14) + 4;
+        for (ClassDefinition.PassiveInfo k : def.passiveInfos) {
+            y = renderPassive(g, k, x + 7, y, panelW - 14) + 4;
         }
-        skillsContentH = y + (int) skillsScroll - top;
+        passivesContentH = y + (int) passivesScroll - top;
         g.disableScissor();
-        scrollbar(g, x + panelW - 5, top, viewH, skillsContentH, skillsScroll);
+        scrollbar(g, x + panelW - 5, top, viewH, passivesContentH, passivesScroll);
     }
 
-    /** 스킬 한 줄: [아이콘] 이름 ......... 액티브(쿨타임)/패시브, 아래에 설명. 다음 y 를 돌려준다. */
-    private int renderSkill(GuiGraphics g, ClassDefinition.SkillInfo k, int x, int y, int w) {
+    /** 패시브 한 줄: [아이콘] 이름 ......... 패시브/단점, 아래에 설명. 다음 y 를 돌려준다. */
+    private int renderPassive(GuiGraphics g, ClassDefinition.PassiveInfo k, int x, int y, int w) {
         ItemStack icon = k.icon() == null ? ItemStack.EMPTY : com.eomcraft.eomclass.data.ItemSpec.parse(k.icon());
         int textX = x;
         if (!icon.isEmpty()) {
@@ -658,9 +658,9 @@ public class ClassSelectScreen extends Screen {
             g.renderItem(icon, x + 1, y + 1);
             textX = x + 22;
         }
-        Component tag = skillTag(k);
+        Component tag = passiveTag(k);
         int tagW = font.width(tag);
-        int nameColor = k.drawback() ? BAD : SKILL_NAME;
+        int nameColor = k.drawback() ? BAD : PASSIVE_NAME;
         Component name = k.name().copy().withStyle(ChatFormatting.BOLD);
         int nameMax = x + w - tagW - 6 - textX;
         String nameText = name.getString();
@@ -669,26 +669,20 @@ public class ClassSelectScreen extends Screen {
         } else {
             g.drawString(font, name, textX, y + 1, nameColor, true);
         }
-        g.drawString(font, tag, x + w - tagW, y + 1, k.passive() ? MUTED : CARAMEL, false);
+        g.drawString(font, tag, x + w - tagW, y + 1, MUTED, false);
         int yy = y + 11;
         for (FormattedCharSequence seq : font.split(k.description(), Math.max(20, x + w - textX))) {
-            g.drawString(font, seq, textX, yy, SKILL_DESC, false);
+            g.drawString(font, seq, textX, yy, PASSIVE_DESC, false);
             yy += 9;
         }
         return Math.max(yy, icon.isEmpty() ? yy : y + 18);
     }
 
-    private Component skillTag(ClassDefinition.SkillInfo k) {
+    private Component passiveTag(ClassDefinition.PassiveInfo k) {
         if (k.drawback()) {
-            return Component.translatable("eomcraft_class.skill.drawback");
+            return Component.translatable("eomcraft_class.passive.drawback");
         }
-        if (k.passive()) {
-            return Component.translatable("eomcraft_class.skill.passive");
-        }
-        if (k.cooldownTicks() > 0) {
-            return Component.translatable("eomcraft_class.skill.cooldown", formatTicks(k.cooldownTicks()));
-        }
-        return Component.translatable("eomcraft_class.skill.active");
+        return Component.translatable("eomcraft_class.passive.tag");
     }
 
     public static Component formatTicks(int ticks) {
@@ -884,8 +878,8 @@ public class ClassSelectScreen extends Screen {
             statsScroll = Mth.clamp(statsScroll - delta * 10, 0, Math.max(0, statsContentH - viewH));
             return true;
         }
-        if (inside(mx, my, skillsX, panelY, panelW, panelH)) {
-            skillsScroll = Mth.clamp(skillsScroll - delta * 10, 0, Math.max(0, skillsContentH - viewH));
+        if (inside(mx, my, passivesX, panelY, panelW, panelH)) {
+            passivesScroll = Mth.clamp(passivesScroll - delta * 10, 0, Math.max(0, passivesContentH - viewH));
             return true;
         }
         if (my >= carTop && my < carTop + cardH) {

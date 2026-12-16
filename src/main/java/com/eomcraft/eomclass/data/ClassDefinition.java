@@ -43,7 +43,8 @@ public final class ClassDefinition {
     public final List<SlotEntry> slots;
     public final List<String> items;
     public final List<String> commands;
-    public final List<SkillInfo> skills;
+    /** 화면에 보일 순서대로의 패시브. id 가 없으면 글만 보인다. */
+    public final List<PassiveInfo> passiveInfos;
     public final boolean hidden;
     public final boolean enabled;
     /** 해석 중 발견한 문제 (로그·OP 알림용). */
@@ -71,8 +72,8 @@ public final class ClassDefinition {
     public record StatLine(Component label, Component value, @Nullable Boolean good) {
     }
 
-    public record SkillInfo(@Nullable String id, Component name, Component description, @Nullable String icon,
-                            int cooldownTicks, int stacks, boolean passive, boolean drawback,
+    public record PassiveInfo(@Nullable String id, Component name, Component description, @Nullable String icon,
+                            int cooldownTicks, int stacks, boolean drawback,
                             Map<String, Double> values) {
     }
 
@@ -134,11 +135,10 @@ public final class ClassDefinition {
             }
         }
 
-        this.skills = new ArrayList<>();
-        addSkills(o.get("passive"), true);
-        addSkills(o.get("skill"), false);
-        for (SkillInfo k : skills) {
-            if (!k.passive() || k.id() == null) {
+        this.passiveInfos = new ArrayList<>();
+        addPassives(o.get("passive"));
+        for (PassiveInfo k : passiveInfos) {
+            if (k.id() == null) {
                 continue;
             }
             Passive type = Passive.byId(k.id());
@@ -156,11 +156,11 @@ public final class ClassDefinition {
     }
 
     /** 객체 하나 또는 객체 배열. */
-    private void addSkills(@Nullable JsonElement el, boolean passive) {
+    private void addPassives(@Nullable JsonElement el) {
         if (el instanceof JsonArray arr) {
-            arr.forEach(e -> addSkills(e, passive));
+            arr.forEach(this::addPassives);
         } else if (el instanceof JsonObject obj && obj.size() > 0) {
-            skills.add(parseSkill(obj, passive));
+            passiveInfos.add(parsePassive(obj));
         }
     }
 
@@ -217,8 +217,8 @@ public final class ClassDefinition {
         armor.forEach(s -> check("armor", s));
         slots.forEach(s -> check("slot " + s.slot(), s.item()));
         items.forEach(s -> check("items", s));
-        for (SkillInfo k : skills) {
-            check("skill icon", k.icon());
+        for (PassiveInfo k : passiveInfos) {
+            check("passive icon", k.icon());
         }
         for (AttributeEntry a : attributes) {
             if (a.resolve() == null) {
@@ -344,10 +344,10 @@ public final class ClassDefinition {
         return new StatLine(Component.literal(TextUtil.colorCodes(raw)), Component.empty(), null);
     }
 
-    private static SkillInfo parseSkill(JsonObject o, boolean passive) {
+    private static PassiveInfo parsePassive(JsonObject o) {
         int stacks = o.has("stacks") ? safeInt(o.get("stacks")) : 0;
-        return new SkillInfo(str(o, "id", null), TextUtil.text(o.get("name")), TextUtil.text(o.get("description")),
-                str(o, "icon", null), TextUtil.parseDuration(o.get("cooldown")), stacks, passive, bool(o, "drawback", false), numbers(o.get("values")));
+        return new PassiveInfo(str(o, "id", null), TextUtil.text(o.get("name")), TextUtil.text(o.get("description")),
+                str(o, "icon", null), TextUtil.parseDuration(o.get("cooldown")), stacks, bool(o, "drawback", false), numbers(o.get("values")));
     }
 
     private static Map<String, Double> numbers(@Nullable JsonElement el) {

@@ -30,13 +30,5 @@
       "description": "체력 30% 이하일 때 받는 피해 20% 감소.",
       "icon": "minecraft:iron_chestplate"
     }
-  ],
-  "skill": [
-    {
-      "name": "돌진 베기",
-      "description": "앞으로 돌진하며 경로의 적을 벤다.",
-      "icon": "minecraft:iron_sword",
-      "cooldown": "12s"
-    }
   ]
 }

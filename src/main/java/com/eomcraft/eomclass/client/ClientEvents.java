@@ -9,9 +9,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -33,11 +31,6 @@ public final class ClientEvents {
         public static void onKeys(RegisterKeyMappingsEvent event) {
             event.register(OPEN_MENU);
         }
-
-        @SubscribeEvent
-        public static void onOverlays(RegisterGuiOverlaysEvent event) {
-            event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "skills", SkillHud.INSTANCE);
-        }
     }
 
     @Mod.EventBusSubscriber(modid = EomClass.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -54,7 +47,6 @@ public final class ClientEvents {
             if (mc.player == null) {
                 return;
             }
-            SkillHud.clientTick();
             while (OPEN_MENU.consumeClick()) {
                 Network.toServer(new Network.OpenMenu());
             }
@@ -69,7 +61,6 @@ public final class ClientEvents {
         @SubscribeEvent
         public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
             ClientClassState.reset();
-            SkillHud.reset();
         }
     }
 }

@@ -28,13 +28,5 @@
       "description": "멀리 있는 적에게 주는 피해가 증가한다.",
       "icon": "minecraft:spyglass"
     }
-  ],
-  "skill": [
-    {
-      "name": "연사",
-      "description": "짧은 시간 동안 화살 3발을 연속 발사한다.",
-      "icon": "minecraft:arrow",
-      "cooldown": "20s"
-    }
   ]
 }

@@ -12,6 +12,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -197,8 +198,11 @@ public class RingSelectScreen extends Screen {
     }
 
     private Component name(int i) {
-        return options.get(i) == RingOption.NONE
-                ? Component.translatable("eomcraft_class.ring.none") : icons.get(i).getHoverName();
+        return switch (options.get(i)) {
+            case NONE -> Component.translatable("eomcraft_class.ring.none");
+            case CURSED -> icons.get(i).getHoverName().copy().withStyle(ChatFormatting.RED);
+            default -> icons.get(i).getHoverName();
+        };
     }
 
     private void buildDescription() {
