@@ -21,7 +21,7 @@ public final class Network {
     private Network() {
     }
 
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(EomClass.MOD_ID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -78,9 +78,10 @@ public final class Network {
      * mustChoose: 직업이 없어 반드시 골라야 함 (메뉴를 닫을 수 없음).
      * open: 지금 메뉴를 연다. canChoose: 선택 버튼을 쓸 수 있음.
      * mustChooseRing: 직업은 정해졌고 반지만 골라야 함. ringNext: 직업을 고르면 반지도 이어서 골라야 함.
+     * browse: /eomclass 로 열린 구경용 화면 (제목·선택 버튼 없음).
      */
     public record State(String current, boolean mustChoose, boolean open, boolean canChoose, boolean mustChooseRing,
-                        boolean ringNext) {
+                        boolean ringNext, boolean browse) {
         static void encode(State p, FriendlyByteBuf buf) {
             buf.writeUtf(p.current);
             buf.writeBoolean(p.mustChoose);
@@ -88,11 +89,12 @@ public final class Network {
             buf.writeBoolean(p.canChoose);
             buf.writeBoolean(p.mustChooseRing);
             buf.writeBoolean(p.ringNext);
+            buf.writeBoolean(p.browse);
         }
 
         static State decode(FriendlyByteBuf buf) {
             return new State(buf.readUtf(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-                    buf.readBoolean());
+                    buf.readBoolean(), buf.readBoolean());
         }
 
         static void handle(State p, Supplier<NetworkEvent.Context> ctx) {

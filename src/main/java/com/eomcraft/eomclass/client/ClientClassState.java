@@ -52,7 +52,7 @@ public final class ClientClassState {
         } else if (mc.screen instanceof RingSelectScreen s) {
             s.onStateChanged();
         } else if (p.open() && mc.player != null) {
-            mc.setScreen(mustChooseRing ? new RingSelectScreen() : new ClassSelectScreen());
+            mc.setScreen(mustChooseRing ? new RingSelectScreen() : new ClassSelectScreen(null, p.browse()));
         }
     }
 

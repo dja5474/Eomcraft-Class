@@ -35,7 +35,7 @@ public final class ClassCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("eomclass")
                 .executes(ctx -> {
-                    ClassManager.openMenu(ctx.getSource().getPlayerOrException());
+                    ClassManager.openMenu(ctx.getSource().getPlayerOrException(), true);
                     return 1;
                 })
                 .then(Commands.literal("list").executes(ClassCommands::list))

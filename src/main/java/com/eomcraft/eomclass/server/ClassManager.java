@@ -73,10 +73,16 @@ public final class ClassManager {
     }
 
     public static void syncState(ServerPlayer player, boolean open) {
+        syncState(player, open, false);
+    }
+
+    /** browse: 구경용으로 연다 (제목·선택 버튼 없음). 직업을 반드시 골라야 하면 무시된다. */
+    public static void syncState(ServerPlayer player, boolean open, boolean browse) {
         boolean must = needsClass(player);
         // 접속 직후에는 openDelayTicks 가 지난 뒤에 반지 화면을 연다.
         boolean mustRing = needsRing(player) && !PENDING_OPEN.containsKey(player.getUUID());
-        Network.toPlayer(player, new Network.State(PlayerClassData.getClassId(player), must && open, open, canChoose(player), mustRing, ringNext(player)));
+        boolean browseOnly = open && browse && !must;
+        Network.toPlayer(player, new Network.State(PlayerClassData.getClassId(player), must && open, open, canChoose(player), mustRing, ringNext(player), browseOnly));
     }
 
     /** 접속 직후 호출. 직업이나 반지를 골라야 하면 openDelayTicks 뒤에 메뉴를 연다. */
@@ -109,11 +115,16 @@ public final class ClassManager {
 
     /** 메뉴 열기 (명령어·단축키). 고를 수 없는 경우에도 구경은 할 수 있다. */
     public static void openMenu(ServerPlayer player) {
+        openMenu(player, false);
+    }
+
+    /** browse: /eomclass 로 열 때. 직업을 구경만 하는 화면 (제목·선택 버튼 없음). */
+    public static void openMenu(ServerPlayer player, boolean browse) {
         if (ClassRegistry.selectable().isEmpty()) {
             player.sendSystemMessage(Component.translatable("eomcraft_class.msg.no_classes").withStyle(ChatFormatting.RED));
             return;
         }
-        syncState(player, true);
+        syncState(player, true, browse);
     }
 
     // ------------------------------------------------------------------ 선택

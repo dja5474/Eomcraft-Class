@@ -62,6 +62,8 @@ public class ClassSelectScreen extends Screen {
     private int statsContentH;
     private int passivesContentH;
 
+    private final boolean browse;
+
     // 배치 (init 에서 계산)
     private int ts;
     private int titleY;
@@ -84,8 +86,19 @@ public class ClassSelectScreen extends Screen {
 
     /** 반지 선택에서 돌아올 때: 보던 직업을 다시 보여 준다. */
     public ClassSelectScreen(@Nullable String startId) {
+        this(startId, false);
+    }
+
+    /** browse: /eomclass 로 연 구경용 화면. 맨 위 제목과 맨 아래 선택 버튼을 그리지 않는다. */
+    public ClassSelectScreen(@Nullable String startId, boolean browse) {
         super(Component.translatable("eomcraft_class.screen.title"));
         this.startId = startId;
+        this.browse = browse;
+    }
+
+    /** 구경 모드. 직업을 반드시 골라야 하는 상태가 되면 선택 버튼을 다시 보여 준다. */
+    private boolean browsing() {
+        return browse && !ClientClassState.mustChoose();
     }
 
     // ------------------------------------------------------------------ 수명
@@ -148,11 +161,13 @@ public class ClassSelectScreen extends Screen {
 
     private void layout() {
         ts = (width >= 520 && height >= 330) ? 2 : 1;
+        boolean b = browsing();
         titleY = 8;
-        counterY = titleY + 9 * ts + 4;
+        counterY = b ? 10 : titleY + 9 * ts + 4;
         carTop = counterY + 9 + 7;
         btnH = 20;
-        btnY = height - 8 - btnH;
+        // 구경 모드에서는 선택 버튼 자리를 비우고 패널을 아래로 내린다.
+        btnY = b ? height - 2 : height - 8 - btnH;
         panelH = Mth.clamp((int) (height * 0.24), 58, 116);
         panelY = btnY - 6 - panelH;
         cardH = Math.max(70, panelY - 8 - carTop);
@@ -176,6 +191,9 @@ public class ClassSelectScreen extends Screen {
     }
 
     public void onStateChanged() {
+        if (browse) {
+            layout(); // 구경 모드가 풀리면 (직업이 지워짐) 선택 버튼 자리를 다시 만든다
+        }
         if (pendingId != null) {
             if (pendingId.equals(ClientClassState.current())) {
                 confirmedAt = Util.getMillis();
@@ -340,11 +358,13 @@ public class ClassSelectScreen extends Screen {
         renderCarousel(g, mx, my, now);
         renderPanels(g, mx, my, now);
 
-        int pw = pickW();
-        int px = width / 2 - pw / 2;
-        PickState ps = pickState();
-        ButtonStyle style = ps == PickState.PICK ? ButtonStyle.PRIMARY : ButtonStyle.DISABLED;
-        button(g, font, px, btnY, pw, btnH, pickLabel(), style, inside(mx, my, px, btnY, pw, btnH));
+        if (!browsing()) {
+            int pw = pickW();
+            int px = width / 2 - pw / 2;
+            PickState ps = pickState();
+            ButtonStyle style = ps == PickState.PICK ? ButtonStyle.PRIMARY : ButtonStyle.DISABLED;
+            button(g, font, px, btnY, pw, btnH, pickLabel(), style, inside(mx, my, px, btnY, pw, btnH));
+        }
         renderCloseButton(g, mx, my);
 
         if (dialogOpen) {
@@ -355,12 +375,14 @@ public class ClassSelectScreen extends Screen {
     }
 
     private void renderHeader(GuiGraphics g) {
-        Component title = Component.translatable("eomcraft_class.screen.title");
-        g.pose().pushPose();
-        g.pose().translate(width / 2f, titleY, 0);
-        g.pose().scale(ts, ts, 1);
-        centered(g, font, title, 0, 0, TITLE, true);
-        g.pose().popPose();
+        if (!browsing()) {
+            Component title = Component.translatable("eomcraft_class.screen.title");
+            g.pose().pushPose();
+            g.pose().translate(width / 2f, titleY, 0);
+            g.pose().scale(ts, ts, 1);
+            centered(g, font, title, 0, 0, TITLE, true);
+            g.pose().popPose();
+        }
         if (!classes.isEmpty()) {
             String counter = (Math.floorMod(target, n()) + 1) + " / " + n();
             int off = slideOffset(Util.getMillis());
@@ -836,7 +858,7 @@ public class ClassSelectScreen extends Screen {
         }
         // 선택 버튼
         int pw = pickW();
-        if (inside(mx, my, width / 2 - pw / 2, btnY, pw, btnH)) {
+        if (!browsing() && inside(mx, my, width / 2 - pw / 2, btnY, pw, btnH)) {
             pick();
             return true;
         }
@@ -917,7 +939,7 @@ public class ClassSelectScreen extends Screen {
             return true;
         }
         if ((key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER || key == InputConstants.KEY_SPACE)
-                && pickState() == PickState.PICK) {
+                && !browsing() && pickState() == PickState.PICK) {
             pick();
             return true;
         }
